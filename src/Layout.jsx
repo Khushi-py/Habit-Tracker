@@ -9,9 +9,10 @@ import {
   ListItemText,
   makeStyles,
   Toolbar,
+  IconButton,
   Typography,
 } from '@material-ui/core';
-import { AddCircleOutlined, SubjectOutlined } from '@material-ui/icons';
+import { AddCircleOutlined, SubjectOutlined, Brightness4, Brightness7 } from '@material-ui/icons';
 
 import { useNavigate, useLocation } from 'react-router-dom';
 
@@ -25,7 +26,7 @@ const useStyles = makeStyles((theme) => {
       alignItems: 'center',
     },
     page: {
-      background: '#f9f9f9',
+      background: theme.palette.background.default,
       width: '100%',
     },
     sidebar: {
@@ -42,7 +43,7 @@ const useStyles = makeStyles((theme) => {
       fontFamily: theme.typography.fontFamily,
     },
     activeItem: {
-      background: '#f4f4f4',
+      background: theme.palette.action.selected,
     },
     appbar: {
       width: `calc(100% - ${sidebarWidth}px)`,
@@ -50,7 +51,7 @@ const useStyles = makeStyles((theme) => {
     toolbar: theme.mixins.toolbar,
   };
 });
-const Layout = ({ children }) => {
+const Layout = ({ children, themeMode, setThemeMode }) => {
   const classes = useStyles();
   const navigate = useNavigate();
   const location = useLocation();
@@ -77,6 +78,14 @@ const Layout = ({ children }) => {
           <Typography variant="h5" className={classes.title}>
             TrackIt — Habit Tracker
           </Typography>
+          <div style={{ position: 'absolute', right: 16 }}>
+            <IconButton
+              color="inherit"
+              onClick={() => setThemeMode && setThemeMode(themeMode === 'light' ? 'dark' : 'light')}
+            >
+              {themeMode === 'light' ? <Brightness4 /> : <Brightness7 />}
+            </IconButton>
+          </div>
         </Toolbar>
       </AppBar>
 

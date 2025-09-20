@@ -2,19 +2,55 @@ import {
   ADD_HABIT,
   UPDATE_HABIT_STATUS,
   DELETE_HABIT,
+  UPDATE_HABIT,
 } from '../constants/actionTypes';
 import { DONE, NOT_DONE, NONE } from '../constants/habitStatus';
 
 const STORAGE_KEY = 'habit_tracker_state_v1';
 
-const defaultHabits = [];
+const defaultHabits = [
+  {
+    id: 'h1',
+    title: 'Go to Gym',
+    description: 'Workout for at least 30 minutes',
+    consistency: [
+      { day: 1, status: DONE },
+      { day: 2, status: NOT_DONE },
+      { day: 3, status: NONE },
+      { day: 4, status: DONE },
+      { day: 5, status: NONE },
+      { day: 6, status: NOT_DONE },
+      { day: 7, status: NOT_DONE },
+    ],
+  },
+  {
+    id: 'h2',
+    title: 'Read a book',
+    description: 'Try to finish at least one book',
+    consistency: [
+      { day: 1, status: NONE },
+      { day: 2, status: NONE },
+      { day: 3, status: NONE },
+      { day: 4, status: DONE },
+      { day: 5, status: DONE },
+      { day: 6, status: NOT_DONE },
+      { day: 7, status: DONE },
+    ],
+  },
+];
 
 function loadFromStorage() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaultHabits;
+    if (!raw) {
+      // first run: persist default habits and return them
+      saveToStorage(defaultHabits);
+      return defaultHabits;
+    }
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed;
+    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    // If stored array is empty or invalid, treat as first-run and seed defaults
+    saveToStorage(defaultHabits);
     return defaultHabits;
   } catch (e) {
     return defaultHabits;

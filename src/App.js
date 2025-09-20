@@ -4,10 +4,10 @@ import Layout from './Layout';
 import Habits from './pages/Habits';
 import AddHabits from './pages/AddHabits';
 
-const App = () => {
+const App = ({ themeMode, setThemeMode }) => {
   return (
     <Router>
-      <Layout>
+      <Layout themeMode={themeMode} setThemeMode={setThemeMode}>
         <Routes>
           <Route exact path="/" element={<Habits />} />
           <Route exact path="/addHabits" element={<AddHabits />} />

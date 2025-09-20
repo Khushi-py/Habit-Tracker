@@ -1,5 +1,5 @@
 import React from 'react';
-import { Typography, makeStyles } from '@material-ui/core';
+import { Typography, makeStyles, useTheme } from '@material-ui/core';
 import { Done, Cancel, HourglassEmptyOutlined } from '@material-ui/icons';
 import { DONE, NONE, NOT_DONE } from '../constants/habitStatus';
 import { updateStatus } from '../actions/habitActions';
@@ -21,6 +21,8 @@ const useStyles = makeStyles({
   },
 });
 
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
 const HabitDetails = ({ element, day, id }) => {
   const dispatch = useDispatch();
   const classes = useStyles();
@@ -28,10 +30,22 @@ const HabitDetails = ({ element, day, id }) => {
     // pass current status to action; reducer will compute next status
     dispatch(updateStatus(element.status, day, id));
   };
+  const theme = useTheme();
   return (
     <div>
-      <Typography>Day {day}</Typography>
-      <div className={classes.statusBox} onClick={() => onClickStatusChange()}>
+      <Typography>{WEEKDAYS[day - 1]}</Typography>
+      <div
+        className={classes.statusBox}
+        onClick={() => onClickStatusChange()}
+        style={{
+          color:
+            element.status === DONE
+              ? theme.palette.success.main
+              : element.status === NOT_DONE
+              ? theme.palette.error.main
+              : theme.palette.text.secondary,
+        }}
+      >
         {element.status === DONE ? <Done /> : null}
         {element.status === NOT_DONE ? <Cancel /> : null}
         {element.status === NONE ? <HourglassEmptyOutlined /> : null}
