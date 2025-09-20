@@ -9,7 +9,7 @@ const Habits = () => {
   return (
     <Container style={{ padding: '10px' }}>
       {habits.map((habit) => (
-        <HabitComponent habit={habit} key={habit.title} />
+        <HabitComponent habit={habit} key={habit.id || habit.title} />
       ))}
     </Container>
   );

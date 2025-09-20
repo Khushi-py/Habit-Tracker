@@ -1,4 +1,5 @@
 import { ADD_HABIT, UPDATE_HABIT_STATUS } from '../constants/actionTypes';
+import { DELETE_HABIT } from '../constants/actionTypes';
 
 export const addHabit = (habit) => {
   return {
@@ -13,5 +14,12 @@ export const updateStatus = (status, day, title) => {
     payload: status,
     day,
     title,
+  };
+};
+
+export const deleteHabit = (id) => {
+  return {
+    type: DELETE_HABIT,
+    id,
   };
 };

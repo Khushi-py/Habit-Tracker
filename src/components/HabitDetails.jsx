@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Typography, makeStyles } from '@material-ui/core';
 import { Done, Cancel, HourglassEmptyOutlined } from '@material-ui/icons';
 import { DONE, NONE, NOT_DONE } from '../constants/habitStatus';
@@ -24,25 +24,17 @@ const useStyles = makeStyles({
 const HabitDetails = ({ element, day, title }) => {
   const dispatch = useDispatch();
   const classes = useStyles();
-  const [status, setStatus] = useState(element.status);
-
   const onClickStatusChange = () => {
-    if (element.status === DONE) {
-      setStatus(NOT_DONE);
-    } else if (element.status === NOT_DONE) {
-      setStatus(NONE);
-    } else {
-      setStatus(DONE);
-    }
+    // pass current status to action; reducer will compute next status
     dispatch(updateStatus(element.status, day, title));
   };
   return (
     <div>
       <Typography>Day {day}</Typography>
       <div className={classes.statusBox} onClick={() => onClickStatusChange()}>
-        {status === DONE ? <Done /> : null}
-        {status === NOT_DONE ? <Cancel /> : null}
-        {status === NONE ? <HourglassEmptyOutlined /> : null}
+        {element.status === DONE ? <Done /> : null}
+        {element.status === NOT_DONE ? <Cancel /> : null}
+        {element.status === NONE ? <HourglassEmptyOutlined /> : null}
       </div>
     </div>
   );

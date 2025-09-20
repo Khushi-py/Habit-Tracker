@@ -1,140 +1,81 @@
-import { ADD_HABIT, UPDATE_HABIT_STATUS } from '../constants/actionTypes';
+import {
+  ADD_HABIT,
+  UPDATE_HABIT_STATUS,
+  DELETE_HABIT,
+} from '../constants/actionTypes';
 import { DONE, NOT_DONE, NONE } from '../constants/habitStatus';
 
+const STORAGE_KEY = 'habit_tracker_state_v1';
+
+const defaultHabits = [];
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultHabits;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed;
+    return defaultHabits;
+  } catch (e) {
+    return defaultHabits;
+  }
+}
+
+function saveToStorage(habits) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+  } catch (e) {
+    // ignore storage errors
+  }
+}
+
 const initialState = {
-  habits: [
-    {
-      title: 'Go to Gym',
-      description: 'Workout for atleast 30 minutes',
-      consistency: [
-        {
-          day: 1,
-          status: DONE,
-        },
-        {
-          day: 2,
-          status: NOT_DONE,
-        },
-        {
-          day: 3,
-          status: NONE,
-        },
-        {
-          day: 4,
-          status: DONE,
-        },
-        {
-          day: 5,
-          status: NONE,
-        },
-        {
-          day: 6,
-          status: NOT_DONE,
-        },
-        {
-          day: 7,
-          status: NOT_DONE,
-        },
-      ],
-    },
-    {
-      title: 'Read a book',
-      description: 'Try to finish atleast one book',
-      consistency: [
-        {
-          day: 1,
-          status: NONE,
-        },
-        {
-          day: 2,
-          status: NONE,
-        },
-        {
-          day: 3,
-          status: NONE,
-        },
-        {
-          day: 4,
-          status: DONE,
-        },
-        {
-          day: 5,
-          status: DONE,
-        },
-        {
-          day: 6,
-          status: NOT_DONE,
-        },
-        {
-          day: 7,
-          status: DONE,
-        },
-      ],
-    },
-    {
-      title: 'Cook food',
-      description: 'Learn to cook healthy meals',
-      consistency: [
-        {
-          day: 1,
-          status: DONE,
-        },
-        {
-          day: 2,
-          status: NOT_DONE,
-        },
-        {
-          day: 3,
-          status: NONE,
-        },
-        {
-          day: 4,
-          status: NONE,
-        },
-        {
-          day: 5,
-          status: DONE,
-        },
-        {
-          day: 6,
-          status: DONE,
-        },
-        {
-          day: 7,
-          status: NOT_DONE,
-        },
-      ],
-    },
-  ],
+  habits: loadFromStorage(),
 };
+
+const createEmptyWeek = () =>
+  [1, 2, 3, 4, 5, 6, 7].map((d) => ({ day: d, status: NONE }));
 
 const reducer = (state = initialState, action) => {
   switch (action.type) {
-    case ADD_HABIT:
-      return {
-        habits: [...state.habits, action.payload],
+    case ADD_HABIT: {
+      const id = Date.now().toString();
+      const newHabit = {
+        id,
+        title: action.payload.title,
+        description: action.payload.description,
+        consistency: action.payload.consistency || createEmptyWeek(),
       };
+      const next = { habits: [...state.habits, newHabit] };
+      saveToStorage(next.habits);
+      return next;
+    }
 
-    // structure of habit array
-    // habits = [title, description, consistency[day, status]]
+    case UPDATE_HABIT_STATUS: {
+      const { title, day, payload } = action;
+      const nextHabits = state.habits.map((h) => {
+        if (h.title !== title) return h;
+        const newConsistency = h.consistency.map((c) => {
+          if (c.day !== day) return c;
+          // cycle status: done -> not_done -> none -> done
+          let nextStatus = DONE;
+          if (payload === DONE) nextStatus = NOT_DONE;
+          else if (payload === NOT_DONE) nextStatus = NONE;
+          else if (payload === NONE) nextStatus = DONE;
+          return { ...c, status: nextStatus };
+        });
+        return { ...h, consistency: newConsistency };
+      });
+      saveToStorage(nextHabits);
+      return { habits: nextHabits };
+    }
 
-    case UPDATE_HABIT_STATUS:
-      // get index of title from habits array
-      const idx = state.habits
-        .map((e) => {
-          return e.title;
-        })
-        .indexOf(action.title);
+    case DELETE_HABIT: {
+      const nextHabits = state.habits.filter((h) => h.id !== action.id);
+      saveToStorage(nextHabits);
+      return { habits: nextHabits };
+    }
 
-      // use day - 1 as index of consistency array and change status of habit
-      if (action.payload === DONE) {
-        state.habits[idx].consistency[action.day - 1].status = NOT_DONE;
-      } else if (action.payload === NOT_DONE) {
-        state.habits[idx].consistency[action.day - 1].status = NONE;
-      } else if (action.payload === NONE) {
-        state.habits[idx].consistency[action.day - 1].status = DONE;
-      }
-      return state;
     default:
       return state;
   }
