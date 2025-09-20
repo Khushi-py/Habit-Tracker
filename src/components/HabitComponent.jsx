@@ -5,6 +5,7 @@ import {
   makeStyles,
   Typography,
   IconButton,
+  Paper,
 } from '@material-ui/core';
 import { DeleteOutline } from '@material-ui/icons';
 import { useDispatch } from 'react-redux';
@@ -28,9 +29,9 @@ const HabitComponent = ({ habit }) => {
     dispatch(deleteHabit(habit.id));
   };
   return (
-    <>
+    <Paper style={{ padding: '12px', marginBottom: '12px' }} elevation={2}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Typography>
+        <Typography variant="subtitle1">
           {habit.title}: {habit.description}
         </Typography>
         <IconButton aria-label="delete" onClick={handleDelete}>
@@ -44,13 +45,13 @@ const HabitComponent = ({ habit }) => {
               element={element}
               key={element.day}
               day={element.day}
-              title={habit.title}
+              id={habit.id}
             />
           );
         })}
       </Container>
       <Divider />
-    </>
+    </Paper>
   );
 };
 

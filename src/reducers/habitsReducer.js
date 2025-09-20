@@ -52,9 +52,9 @@ const reducer = (state = initialState, action) => {
     }
 
     case UPDATE_HABIT_STATUS: {
-      const { title, day, payload } = action;
+      const { id, day, payload } = action;
       const nextHabits = state.habits.map((h) => {
-        if (h.title !== title) return h;
+        if (h.id !== id) return h;
         const newConsistency = h.consistency.map((c) => {
           if (c.day !== day) return c;
           // cycle status: done -> not_done -> none -> done

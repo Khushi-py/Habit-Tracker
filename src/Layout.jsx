@@ -74,7 +74,7 @@ const Layout = ({ children }) => {
       <AppBar className={classes.appbar}>
         <Toolbar className={classes.navbar}>
           <Typography variant="h5" className={classes.title}>
-            TrackIt
+            TrackIt — Habit Tracker
           </Typography>
         </Toolbar>
       </AppBar>
@@ -87,8 +87,8 @@ const Layout = ({ children }) => {
         classes={{ paper: classes.sideBarPaper }}
       >
         <div>
-          <Typography variant="h5" className={classes.title}>
-            Habit Tracker
+          <Typography variant="h6" className={classes.title}>
+            My Habits
           </Typography>
         </div>
         <Divider />

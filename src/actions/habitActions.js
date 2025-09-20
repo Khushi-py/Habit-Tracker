@@ -8,12 +8,12 @@ export const addHabit = (habit) => {
   };
 };
 
-export const updateStatus = (status, day, title) => {
+export const updateStatus = (status, day, id) => {
   return {
     type: UPDATE_HABIT_STATUS,
     payload: status,
     day,
-    title,
+    id,
   };
 };
 

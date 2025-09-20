@@ -21,12 +21,12 @@ const useStyles = makeStyles({
   },
 });
 
-const HabitDetails = ({ element, day, title }) => {
+const HabitDetails = ({ element, day, id }) => {
   const dispatch = useDispatch();
   const classes = useStyles();
   const onClickStatusChange = () => {
     // pass current status to action; reducer will compute next status
-    dispatch(updateStatus(element.status, day, title));
+    dispatch(updateStatus(element.status, day, id));
   };
   return (
     <div>

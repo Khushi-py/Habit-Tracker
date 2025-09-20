@@ -112,6 +112,7 @@ const AddHabits = () => {
           color="primary"
           required
           error={titleError}
+          value={title}
           onChange={(event) => setTitle(event.target.value)}
         />
         <TextField
@@ -120,9 +121,11 @@ const AddHabits = () => {
           label="Habit Description"
           color="primary"
           fullWidth
+          multiline
           rows={3}
           required
           error={detailsError}
+          value={details}
           onChange={(event) => setDetails(event.target.value)}
         />
         <Button
