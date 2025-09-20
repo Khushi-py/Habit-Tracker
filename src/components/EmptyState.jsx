@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 const EmptyState = () => {
   const navigate = useNavigate();
   return (
-    <Container style={{ textAlign: 'center', padding: '40px' }}>
+  <Container style={{ textAlign: 'center', padding: 6 * 8 }}>
       <Typography variant="h5" gutterBottom>
         No habits yet
       </Typography>

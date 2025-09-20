@@ -39,6 +39,7 @@ const useStyles = makeStyles((theme) => {
     },
     title: {
       padding: theme.spacing(2),
+      fontFamily: theme.typography.fontFamily,
     },
     activeItem: {
       background: '#f4f4f4',

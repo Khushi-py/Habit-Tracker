@@ -20,14 +20,18 @@ import { deleteHabit } from '../actions/habitActions';
 
 import HabitDetails from './HabitDetails';
 
-const useStyles = makeStyles({
+const useStyles = makeStyles((theme) => ({
   container: {
     display: 'flex',
     justifyContent: 'space-around',
     alignItems: 'center',
-    padding: '10px',
+    padding: theme.spacing(1),
   },
-});
+  paper: {
+    padding: theme.spacing(1.5),
+    marginBottom: theme.spacing(1.5),
+  },
+}));
 
 const HabitComponent = ({ habit }) => {
   const classes = useStyles();
@@ -49,7 +53,7 @@ const HabitComponent = ({ habit }) => {
     closeEdit();
   };
   return (
-    <Paper style={{ padding: '12px', marginBottom: '12px' }} elevation={2}>
+    <Paper className={classes.paper} elevation={2}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Typography variant="subtitle1">
           {habit.title}: {habit.description}
