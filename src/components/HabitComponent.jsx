@@ -14,13 +14,6 @@ import {
   Button,
 } from '@material-ui/core';
 import { DeleteOutline, EditOutlined } from '@material-ui/icons';
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  TextField,
-} from '@material-ui/core';
 import { updateHabit } from '../actions/habitActions';
 import { useDispatch } from 'react-redux';
 import { deleteHabit } from '../actions/habitActions';
@@ -39,9 +32,6 @@ const useStyles = makeStyles({
 const HabitComponent = ({ habit }) => {
   const classes = useStyles();
   const dispatch = useDispatch();
-  const handleDelete = () => {
-    dispatch(deleteHabit(habit.id));
-  };
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   const [editOpen, setEditOpen] = React.useState(false);
   const [editTitle, setEditTitle] = React.useState(habit.title);
