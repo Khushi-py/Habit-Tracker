@@ -76,6 +76,16 @@ const reducer = (state = initialState, action) => {
       return { habits: nextHabits };
     }
 
+    case UPDATE_HABIT: {
+      const { id, updates } = action;
+      const nextHabits = state.habits.map((h) => {
+        if (h.id !== id) return h;
+        return { ...h, ...updates };
+      });
+      saveToStorage(nextHabits);
+      return { habits: nextHabits };
+    }
+
     default:
       return state;
   }
